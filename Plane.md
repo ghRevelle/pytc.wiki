@@ -55,7 +55,6 @@
 ### ❌DEPRECATED _apply_descent_boost(speed: *float*, v_speed: *float*, max_speed: *float*):
 - returns *float* speed boost due to planes descending
 
-### @staticmethod  
 ### proportional_change(current: *float*, target: *float*, min_value: *float*, max_value: *float*, max_change: *float*):
 - returns *float* for a plane's new speed
 
