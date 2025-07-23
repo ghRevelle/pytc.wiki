@@ -1,1 +1,1 @@
-Welcome to the pytc wiki!
+Welcome to the PyTC wiki!
