@@ -2,7 +2,7 @@
 
 ## Classes
 [Plane](https://github.com/ghRevelle/pytc/wiki/Plane)  
-[PlaneManager](https://github.com/ghRevelle/pytc/wiki/PlaneManager)
+[PlaneManager](https://github.com/ghRevelle/pytc/wiki/PlaneManager)  
 [FlightSimulator](https://github.com/ghRevelle/pytc/wiki/FlightSimulator)
 
 ## Useful Stuff
