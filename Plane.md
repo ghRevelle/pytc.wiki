@@ -7,10 +7,12 @@
 - gspd
 - v_z
 - state
-- thistick (bool array representing if the plane has landed, taken off, or crashed)
+- landed_this_tick
+- tookoff_this_tick
+- crashed_this_tick
 - id
-- traj
 - next_pt
+- command
 - model
 - model info...
 
@@ -18,14 +20,17 @@
 ### get_state():  
 - returns *dictionary* containing callsign, lat, lon, alt, hdg, gspd, v_z, traj  
 
-### ⚠️Redundant? get_traj(): 
-- returns *array* of the plane's upcoming trajectory  
-
 ### get_traj_line():  
 - returns *shapely.geometry.LineString* of trajectory line  
 
-### ⚠️Redundant? set_traj(): 
-- sets trajectory of plane
+### get_pos_ll():
+- returns *tuple* containing latitude, longitude current position  
+
+### get_pos_xy():
+- returns *tuple* containing x, y of plane in *METERS*
+
+### change_command():
+- changes self.command  
 
 ### get_turn_radius():
 - returns *float* turn radius
@@ -33,7 +38,7 @@
 ### find_turn_initiation_time(target_line: *shapely.geometry.LineString*, current_tick: *int = 0*):
 - returns *int* tick at which turn should initiate
 
-### _calculate_velocity():
+### _calculate_next_pt():
 - calculates the next point; changes self.next_pt
 
 ### _turn(current_hdg: *int*, desired_hdg: *int*):
@@ -61,12 +66,7 @@
 ### tick(tick: *int*):
 - calls *CommandProcessor.process_command()* to process commands
 - calls *_update_position()*
-- calls *_update_trajectory()*
 
 ### _update_position():
 - updates position
-- calls ❌ *_apply_descent_boost()*
-- calls *_calculate_velocity()*
-
-### _update_trajectory():
-- updates trajectory
+- calls *_calculate_next_pt()*
